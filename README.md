@@ -103,6 +103,12 @@ the application for the first time, you might write:
 MainLoop.setUpdate(update).setDraw(draw).start();
 ```
 
+On the first animation frame after starting or restarting the loop, MainLoop
+calls only `draw(1)` to render the initial state. The regular `begin`, `update`,
+`draw`, and `end` cycle starts on the next frame. Initialize any state that
+`draw` needs before calling `start()` if it would otherwise be set in `begin`
+or `update`.
+
 You can call `MainLoop.stop()` to stop the application.
 
 For more detail about the API, check out the
